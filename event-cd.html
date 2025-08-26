@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Countdown</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    input {
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        margin: 10px 0;
+        font-size: 1rem;
+    }
+    button {
+        padding: 10px 15px;
+        border: none;
+        background: #ff9800;
+        color: white;
+        font-size: 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #e68900;
+    }
+    .countdown {
+        margin-top: 30px;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>📅 Event Countdown</h1>
+<input type="date" id="eventDate">
+<button onclick="startCountdown()">Start Countdown</button>
+
+<div class="countdown" id="countdownDisplay">
+    Set a date to start countdown ⏳
+</div>
+
+<script>
+function startCountdown() {
+    const eventDate = new Date(document.getElementById("eventDate").value).getTime();
+    if (!eventDate) {
+        alert("Please select a valid date!");
+        return;
+    }
+
+    const countdownElement = document.getElementById("countdownDisplay");
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        if (distance <= 0) {
+            clearInterval(timer);
+            countdownElement.innerHTML = "🎉 The event has started!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
